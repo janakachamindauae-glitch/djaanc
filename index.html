@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DjaanC.lk</title>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#04050a;
+    color:white;
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* ========================= */
+/* NEON SRILANKAN BACKGROUND */
+/* ========================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(255,136,0,0.15),
+    transparent 25%),
+
+    radial-gradient(circle at bottom right,
+    rgba(0,255,255,0.12),
+    transparent 25%),
+
+    linear-gradient(
+    rgba(255,255,255,0.03) 1px,
+    transparent 1px),
+
+    linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 1px,
+    transparent 1px);
+
+    background-size:
+    auto,
+    auto,
+    45px 45px,
+    45px 45px;
+
+    z-index:-5;
+}
+
+/* SRILANKAN PATTERN */
+
+.pattern{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-4;
+
+    opacity:0.08;
+
+    background-image:
+    radial-gradient(circle,
+    #ff8800 2px,
+    transparent 2px);
+
+    background-size:60px 60px;
+}
+
+/* GLOW */
+
+.glow1,
+.glow2{
+    position:fixed;
+    width:400px;
+    height:400px;
+    border-radius:50%;
+    filter:blur(100px);
+    z-index:-3;
+}
+
+.glow1{
+    background:#00ffff;
+    top:-100px;
+    left:-100px;
+    opacity:0.2;
+}
+
+.glow2{
+    background:#ff0055;
+    bottom:-100px;
+    right:-100px;
+    opacity:0.2;
+}
+
+/* CIRCUIT LINES */
+
+.circuit{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    overflow:hidden;
+}
+
+.circuit span{
+    position:absolute;
+    width:2px;
+    height:140px;
+
+    background:
+    linear-gradient(
+    transparent,
+    #00ffff,
+    transparent);
+
+    opacity:0.5;
+
+    animation:move 7s linear infinite;
+}
+
+.circuit span:nth-child(1){
+    left:10%;
+    animation-delay:0s;
+}
+
+.circuit span:nth-child(2){
+    left:30%;
+    animation-delay:2s;
+}
+
+.circuit span:nth-child(3){
+    left:50%;
+    animation-delay:4s;
+}
+
+.circuit span:nth-child(4){
+    left:70%;
+    animation-delay:1s;
+}
+
+.circuit span:nth-child(5){
+    left:90%;
+    animation-delay:3s;
+}
+
+@keyframes move{
+
+    0%{
+        top:-150px;
+    }
+
+    100%{
+        top:100%;
+    }
+}
+
+/* HEADER */
+
+header{
+    text-align:center;
+    padding:30px 20px;
+}
+
+/* BRAND AREA */
+
+.brand-area{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+/* LOGO */
+
+.logo img{
+    width:420px;
+    max-width:90%;
+
+    filter:
+    drop-shadow(0 0 20px #00ffff)
+    drop-shadow(0 0 40px #ff00aa);
+
+    animation:logoGlow 4s infinite alternate;
+}
+
+@keyframes logoGlow{
+
+    from{
+        filter:
+        drop-shadow(0 0 15px #00ffff)
+        drop-shadow(0 0 30px #ff00aa);
+    }
+
+    to{
+        filter:
+        drop-shadow(0 0 25px #00ffff)
+        drop-shadow(0 0 50px #ff8800);
+    }
+}
+
+/* ========================= */
+/* ANIMATED SRI LANKAN FLAG */
+/* ========================= */
+
+.flag-box{
+    perspective:1000px;
+}
+
+.flag{
+    width:130px;
+    height:80px;
+
+    position:relative;
+
+    border-radius:8px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 0 20px #ffcc00,
+    0 0 35px #ff3300;
+
+    animation:wave 3s ease-in-out infinite;
+}
+
+/* FLAG DESIGN */
+
+.flag::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(to right,
+    #008000 0%,
+    #008000 12%,
+
+    #ff8800 12%,
+    #ff8800 24%,
+
+    #800000 24%,
+    #800000 100%);
+}
+
+/* GOLD BORDER */
+
+.flag::after{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    border:4px solid #ffcc00;
+    border-radius:8px;
+}
+
+/* FLAG WAVE */
+
+@keyframes wave{
+
+    0%{
+        transform:rotateY(0deg)
+        translateY(0px);
+    }
+
+    25%{
+        transform:rotateY(8deg)
+        translateY(-3px);
+    }
+
+    50%{
+        transform:rotateY(0deg)
+        translateY(0px);
+    }
+
+    75%{
+        transform:rotateY(-8deg)
+        translateY(3px);
+    }
+
+    100%{
+        transform:rotateY(0deg)
+        translateY(0px);
+    }
+}
+
+/* SEARCH BAR */
+
+.search-box{
+    margin-top:35px;
+}
+
+.search-box input{
+
+    width:80%;
+    max-width:550px;
+
+    padding:18px;
+
+    border:none;
+    outline:none;
+
+    border-radius:50px;
+
+    background:
+    rgba(10,10,20,0.8);
+
+    color:white;
+
+    font-size:16px;
+
+    border:2px solid #00ffff;
+
+    box-shadow:
+    0 0 15px #00ffff,
+    inset 0 0 10px #00ffff55;
+}
+
+.search-box button{
+
+    padding:18px 25px;
+
+    border:none;
+
+    border-radius:50px;
+
+    margin-left:10px;
+
+    cursor:pointer;
+
+    color:white;
+    font-weight:bold;
+
+    background:
+    linear-gradient(
+    45deg,
+    #ff8800,
+    #ff0055,
+    #00ffff);
+
+    box-shadow:
+    0 0 15px #ff8800,
+    0 0 25px #00ffff;
+
+    transition:0.3s;
+}
+
+.search-box button:hover{
+    transform:scale(1.08);
+}
+
+/* SLIDESHOW */
+
+.slideshow-container{
+
+    width:92%;
+    max-width:1100px;
+
+    height:400px;
+
+    margin:50px auto;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:25px;
+
+    border:2px solid #00ffff;
+
+    box-shadow:
+    0 0 20px #00ffff,
+    0 0 40px #ff8800;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:1s;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.active{
+    opacity:1;
+}
+
+/* CATEGORY BUTTONS */
+
+.categories{
+
+    width:92%;
+    margin:50px auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:22px;
+}
+
+.categories a{
+
+    text-decoration:none;
+    color:white;
+
+    padding:20px;
+
+    text-align:center;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,136,0,0.12),
+    rgba(0,255,255,0.08));
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(8px);
+
+    box-shadow:
+    0 0 15px rgba(0,255,255,0.3);
+
+    font-weight:600;
+
+    transition:0.4s;
+}
+
+.categories a:hover{
+
+    transform:
+    translateY(-6px)
+    scale(1.05);
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,136,0,0.25),
+    rgba(255,0,170,0.2));
+
+    box-shadow:
+    0 0 25px #ff8800,
+    0 0 35px #00ffff;
+}
+
+/* SOCIAL */
+
+.social{
+    text-align:center;
+    margin:60px 0;
+}
+
+.social a{
+
+    color:white;
+
+    font-size:38px;
+
+    margin:0 18px;
+
+    transition:0.3s;
+
+    text-shadow:
+    0 0 10px #00ffff,
+    0 0 20px #ff00aa;
+}
+
+.social a:hover{
+
+    transform:
+    scale(1.2)
+    rotate(5deg);
+
+    color:#ff8800;
+}
+
+/* FOOTER */
+
+footer{
+
+    text-align:center;
+
+    padding:25px;
+
+    background:
+    rgba(5,8,15,0.95);
+
+    border-top:
+    1px solid rgba(0,255,255,0.4);
+
+    box-shadow:
+    0 0 20px rgba(0,255,255,0.25);
+
+    color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND ELEMENTS -->
+<div class="pattern"></div>
+
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<div class="circuit">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- HEADER -->
+<header>
+
+    <!-- BRAND + FLAG -->
+    <div class="brand-area">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <img src="logo.png" alt="DjaanC.lk">
+        </div>
+
+        <!-- ANIMATED FLAG -->
+        <div class="flag-box">
+            <div class="flag"></div>
+        </div>
+
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-box">
+
+        <input type="text"
+        placeholder="Search anything in DjaanC.lk...">
+
+        <button>
+            <i class="fas fa-search"></i>
+        </button>
+
+    </div>
+
+</header>
+
+<!-- SLIDESHOW -->
+<div class="slideshow-container">
+
+    <div class="slide active">
+        <img src="https://picsum.photos/1200/400?random=1">
+    </div>
+
+    <div class="slide">
+        <img src="https://picsum.photos/1200/400?random=2">
+    </div>
+
+    <div class="slide">
+        <img src="https://picsum.photos/1200/400?random=3">
+    </div>
+
+</div>
+
+<!-- CATEGORY MENU -->
+<div class="categories">
+
+    <a href="#">🎬 Movies</a>
+    <a href="#">📝 Subtitles</a>
+    <a href="#">🎵 MP3</a>
+    <a href="#">🎤 Lyrics</a>
+    <a href="#">📖 පාලි භාශාව</a>
+    <a href="#">🎮 Android Mod Games</a>
+    <a href="#">📱 Android Mod Apps</a>
+    <a href="#">💻 PC Crack Software</a>
+    <a href="#">🕹️ PC Crack Games</a>
+
+</div>
+
+<!-- SOCIAL MEDIA -->
+<div class="social">
+
+    <a href="#">
+        <i class="fab fa-tiktok"></i>
+    </a>
+
+    <a href="#">
+        <i class="fab fa-facebook"></i>
+    </a>
+
+    <a href="#">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <a href="#">
+        <i class="fab fa-instagram"></i>
+    </a>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 DjaanC.lk | Sri Lankan Neon Tech Theme
+</footer>
+
+<!-- SLIDESHOW SCRIPT -->
+<script>
+
+let slides =
+document.querySelectorAll(".slide");
+
+let index = 0;
+
+function autoSlide(){
+
+    slides.forEach((slide)=>{
+        slide.classList.remove("active");
+    });
+
+    index++;
+
+    if(index > slides.length){
+        index = 1;
+    }
+
+    slides[index - 1]
+    .classList.add("active");
+
+    setTimeout(autoSlide,3000);
+}
+
+autoSlide();
+
+</script>
+
+</body>
+</html>
